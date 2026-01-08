@@ -1,0 +1,18 @@
+entryPoints:
+  web:
+    address: ":80"
+
+providers:
+  file:
+    directory: "/traefik-dyn/"
+
+api:
+  insecure: true
+  dashboard: true
+
+log:
+  level: INFO
+  format: json
+
+accesslog:
+  format: json

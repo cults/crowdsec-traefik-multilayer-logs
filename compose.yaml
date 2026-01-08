@@ -1,0 +1,12 @@
+services:
+  traefik:
+    image: traefik:v3.6
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./conf/traefik.yml:/etc/traefik/traefik.yml
+      - ./conf/dynamic:/traefik-dyn/
+  whoami: 
+    image: traefik/whoami

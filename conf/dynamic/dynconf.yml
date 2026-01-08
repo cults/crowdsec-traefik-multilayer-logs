@@ -1,0 +1,44 @@
+http:
+  services:
+    whoami:
+      loadBalancer:
+        servers:
+          - url: "http://whoami:80"
+  routers:
+    root:
+      rule: "Host(`whoami.localhost`)"
+      middlewares:
+        - HeaderRoot
+      entrypoints: 
+        - web
+    intermediate1:
+      parentRefs:
+        - root
+      rule: "Host(`whoami.localhost`)"
+      middlewares:
+        - HeaderIntermediate1
+    intermediate2:
+      parentRefs:
+        - intermediate1
+      rule: "Host(`whoami.localhost`)"
+      middlewares:
+        - HeaderIntermediate2
+    leaf:
+      service: whoami
+      rule: "Host(`whoami.localhost`)"
+      parentRefs:
+        - intermediate2
+
+  middlewares:
+    HeaderRoot:
+      headers:
+        customResponseHeaders:
+          X-Crowdsec-loves: Cults
+    HeaderIntermediate1:
+      headers:
+        customResponseHeaders:
+          X-Cults-loves: Crowdsec
+    HeaderIntermediate2:
+      headers:
+        customResponseHeaders:
+          X-Now: Kiss
